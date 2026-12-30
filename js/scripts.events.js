@@ -33,7 +33,7 @@ function fillEvents() {
         const eventElement = document.createElement('li');
         if (event.url) {
             if (event.url.startsWith('https://events.botc-bremen.de/')) {
-                event.url += '?locale=' + lang;
+                event.url.searchParams.set('locale', lang);
             }
             eventElement.addEventListener('click', (clickEvent) => {
                 if (clickEvent.target.parentElement.tagName === 'A') {
