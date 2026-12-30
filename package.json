@@ -20,7 +20,7 @@
         "bremen"
     ],
     "custom": {
-        "eventSource": "https://nc.uni-bremen.de/remote.php/dav/public-calendars/FbJ5PyY7MqBHT5iJ?export"
+        "eventSource": "https://files.botc-bremen.de/events.ics"
     },
     "homepage": "https://botc-bremen.de",
     "private": true,
