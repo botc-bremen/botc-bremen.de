@@ -31,9 +31,16 @@ function fillEvents() {
             return;
         }
         const eventElement = document.createElement('li');
+        let eventUrl = event.url;
         if (event.url) {
             if (event.url.startsWith('https://events.botc-bremen.de/')) {
-                event.url.searchParams.set('locale', lang);
+                try {
+                    const parsedUrl = new URL(event.url);
+                    parsedUrl.searchParams.set('locale', lang);
+                    eventUrl = parsedUrl.toString();
+                } catch (e) {
+                    console.warn('Ungültige Event-URL:', event.url, e);
+                }
             }
             eventElement.addEventListener('click', (clickEvent) => {
                 if (clickEvent.target.parentElement.tagName === 'A') {
@@ -68,7 +75,7 @@ function fillEvents() {
                 </div>
                 ${event.extra ? `<div title="${i18n[lang].information}" class="extra"><i class="bi bi-info-lg"></i> <span class="ms-1">${event.extra}</span></div>` : ''}
             </div>
-            ${event.url ? `<a href="${event.url}" target="_blank" title="${i18n[lang].registration}"><i class="bi bi-box-arrow-up-right"></i></a>` : ''}
+            ${eventUrl ? `<a href="${eventUrl}" target="_blank" title="${i18n[lang].registration}"><i class="bi bi-box-arrow-up-right"></i></a>` : ''}
         `;
         eventElement.addEventListener('mouseover', () => {
             eventElement.classList.add('bg-light');
@@ -88,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(all_events => {
             const now = new Date();
             events = all_events.filter((event) => new Date(event.end) >= now);
-            fillEvents(0);
+            fillEvents();
             console.log(document.getElementById('botc-event-widget'));
         })
         .catch(error => {
